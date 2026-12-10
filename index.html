@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Steve Cunningham's home page — links to The Grand Family Table, The Grand Family Bargain and Liverpool FC News." />
+    <link rel="icon" href="data:," />
+    <title>Steve Cunningham</title>
+    <style>
+      :root {
+        --bg: #fbfbfc;
+        --surface: #ffffff;
+        --ink: #14171c;
+        --muted: #5c6573;
+        --line: #e5e7eb;
+        --line-strong: #d4d7dd;
+        --red: #c8102e;
+        --gold: #9a7b2d;
+        --gold-bg: #fdf8ec;
+        --teal: #0f766e;
+        --teal-bg: #ecfdf9;
+        --red-bg: #fdf0f2;
+        --focus: #2563eb;
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101214;
+          --surface: #17191d;
+          --ink: #f3f4f6;
+          --muted: #a6adb9;
+          --line: #262a30;
+          --line-strong: #343a42;
+          --red: #ff5a6e;
+          --gold: #e3c06a;
+          --gold-bg: #221e12;
+          --teal: #5eead4;
+          --teal-bg: #0f2320;
+          --red-bg: #2a1519;
+          --focus: #7dd3fc;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 56px 22px 48px;
+      }
+
+      @media (min-width: 720px) {
+        .wrap { padding: 84px 28px 64px; }
+      }
+
+      .eyebrow {
+        margin: 0 0 14px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .eyebrow span { color: var(--red); }
+
+      h1 {
+        margin: 0;
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        font-size: clamp(42px, 9vw, 64px);
+        line-height: .95;
+        letter-spacing: -.02em;
+        font-weight: 700;
+      }
+
+      .intro {
+        margin: 20px 0 0;
+        font-size: 18px;
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 56ch;
+      }
+      .intro strong { color: var(--ink); font-weight: 600; }
+
+      .divider {
+        height: 1px;
+        background: var(--line);
+        margin: 40px 0 28px;
+        border: 0;
+      }
+
+      .section-label {
+        margin: 0 0 16px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+
+      .sites {
+        display: grid;
+        gap: 14px;
+      }
+
+      .site {
+        display: flex;
+        gap: 18px;
+        align-items: flex-start;
+        text-decoration: none;
+        color: inherit;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px 20px 20px 18px;
+        min-height: 96px;
+        transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+      }
+      .site:hover {
+        border-color: var(--line-strong);
+        box-shadow: 0 8px 28px rgba(0,0,0,.06);
+      }
+      .site:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .site:hover { box-shadow: 0 8px 28px rgba(0,0,0,.35); }
+      }
+
+      .mark {
+        flex: 0 0 auto;
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-family: "Iowan Old Style", Georgia, serif;
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 1;
+      }
+      .mark--table { background: #141414; color: #e8c874; border: 1px solid #2a2a2a; }
+      @media (prefers-color-scheme: dark) {
+        .mark--table { background: #000; border-color: #3a3320; }
+      }
+      .mark--bargain { background: var(--gold-bg); color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 22%, transparent); }
+      .mark--liverpool { background: var(--red-bg); color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 18%, transparent); }
+
+      .site-body { flex: 1 1 auto; min-width: 0; }
+      .site-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .site-title {
+        margin: 0;
+        font-size: 19px;
+        line-height: 1.25;
+        font-weight: 700;
+        letter-spacing: -.01em;
+      }
+      .arrow {
+        flex: 0 0 auto;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .site:hover .arrow { color: var(--ink); }
+
+      .site-desc {
+        margin: 6px 0 0;
+        font-size: 15.5px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .site-url {
+        margin: 10px 0 0;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--ink);
+        word-break: break-all;
+      }
+      .site-url span { color: var(--muted); font-weight: 500; }
+
+      .note {
+        margin-top: 36px;
+        padding: 18px 20px;
+        border: 1px dashed var(--line-strong);
+        border-radius: 14px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.6;
+        background: transparent;
+      }
+      .note strong { color: var(--ink); }
+
+      footer {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      footer a {
+        color: var(--muted);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        padding: 6px 2px;
+        margin: -6px -2px;
+        display: inline-block;
+        min-height: 32px;
+      }
+      footer a:hover { color: var(--ink); }
+
+      @media (max-width: 420px) {
+        .wrap { padding-top: 40px; }
+        .site { padding: 18px 16px; gap: 14px; }
+        .mark { width: 46px; height: 46px; border-radius: 12px; font-size: 18px; }
+        .site-title { font-size: 18px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .site { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <p class="eyebrow">stevecunningham.org <span aria-hidden="true">•</span> Home</p>
+      <h1>Steve<br />Cunningham</h1>
+      <p class="intro">
+        Welcome in. This is my home page — a simple starting point for the sites I run.
+        <strong>Food for the family, bargains worth having, and Liverpool.</strong>
+        Pick where you want to go.
+      </p>
+
+      <hr class="divider" />
+
+      <h2 class="section-label">My sites</h2>
+
+      <div class="sites" role="list">
+        <a class="site" href="https://table.stevecunningham.org" role="listitem">
+          <div class="mark mark--table" aria-hidden="true">T</div>
+          <div class="site-body">
+            <div class="site-head">
+              <h3 class="site-title">The Grand Family Table</h3>
+              <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="site-desc">Family recipes organised into collections — British, Italian, Indian, Mexican and more — with a wishlist and menu builder for planning the next big meal.</p>
+            <p class="site-url">table.stevecunningham.org</p>
+          </div>
+        </a>
+
+        <a class="site" href="https://bargain.stevecunningham.org" role="listitem">
+          <div class="mark mark--bargain" aria-hidden="true">£</div>
+          <div class="site-body">
+            <div class="site-head">
+              <h3 class="site-title">The Grand Family Bargain</h3>
+              <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="site-desc">Current offers gathered in one place from Morrisons, Tesco, Asda, Sainsbury’s, Aldi, Lidl, B&amp;M, Home Bargains and Farmfoods — grouped by shop so you can see the best saving fast.</p>
+            <p class="site-url">bargain.stevecunningham.org</p>
+          </div>
+        </a>
+
+        <a class="site" href="https://liverpool.stevecunningham.org" role="listitem">
+          <div class="mark mark--liverpool" aria-hidden="true">L</div>
+          <div class="site-body">
+            <div class="site-head">
+              <h3 class="site-title">Liverpool FC News</h3>
+              <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="site-desc">An ad-free Liverpool hub — latest headlines, fixtures and results, the league table, live match coverage and transfer news from the insiders worth following.</p>
+            <p class="site-url">liverpool.stevecunningham.org</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="note">
+        <strong>Keeping it simple for now.</strong> This page will grow from here — more about me, photos and anything else worth putting on the front door can go in as we go.
+      </div>
+
+      <footer>
+        <span>© Steve Cunningham</span>
+        <span>
+          <a href="https://table.stevecunningham.org">Table</a> ·
+          <a href="https://bargain.stevecunningham.org">Bargain</a> ·
+          <a href="https://liverpool.stevecunningham.org">Liverpool</a>
+        </span>
+      </footer>
+    </main>
+  </body>
+</html>
