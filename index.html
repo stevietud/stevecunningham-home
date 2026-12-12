@@ -110,6 +110,7 @@
       .site--bargain  { --accent: var(--gold); --glow: rgba(232, 200, 116, .30); }
       .site--liverpool { --accent: var(--red); --glow: rgba(200, 16, 46, .45); }
       .site--hiking   { --accent: var(--teal); --glow: rgba(45, 212, 191, .32); }
+      .site--grimsby  { --accent: #e9e9ec; --glow: rgba(208, 2, 27, .35); }
       .site--romanian { --accent: var(--ro); --glow: rgba(252, 209, 22, .30); }
 
       .mark-img {
@@ -258,7 +259,7 @@
       <div class="menu-in">
         <a class="home-link" href="#top">S&amp;N</a>
         <a href="#about">About us</a>
-        <a href="#pack">The pack</a>
+        <a href="#the-pack">The pack</a>
         <a href="#sites">Our sites</a>
         <a href="#picks">Today’s picks</a>
       </div>
@@ -331,7 +332,7 @@
 
       <hr class="divider" />
 
-      <h2 class="section-label" id="pack">The pack</h2>
+      <h2 class="section-label" id="the-pack">The pack</h2>
       <p class="section-intro">The real bosses of the house. Rescuing dogs from Romania is a big part of our life.</p>
       <div class="pack" id="pack"></div>
 
@@ -375,6 +376,19 @@
             <p class="site-desc">An ad-free Liverpool hub — latest headlines, fixtures and results, the league table, live match coverage and transfer news from the insiders worth following.</p>
             <div class="site-live" id="liveLfc"></div>
             <p class="site-url">liverpool.stevecunningham.org</p>
+          </div>
+        </a>
+
+        <a class="site site--grimsby" href="https://grimsbytown.pages.dev" role="listitem">
+          <svg class="mark-img mark-img--badge" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M32 6 54 14v17c0 13-9 22-22 26C19 53 10 44 10 31V14z" fill="#111"/><path d="M20 11h5v40l-5-3.5zM29.5 8h5v48h-5zM39 11h5v36.5L39 51z" fill="#fff"/><path d="M32 6 54 14v17c0 13-9 22-22 26C19 53 10 44 10 31V14z" fill="none" stroke="#d0021b" stroke-width="2.5"/></svg>
+          <div class="site-body">
+            <div class="site-head">
+              <h3 class="site-title">Grimsby Town News</h3>
+              <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="site-desc">The Mariners in one place — next match countdown, results and fixtures, the League Two table, Town headlines and the first-team squad.</p>
+            <div class="site-live" id="liveGtfc"></div>
+            <p class="site-url">grimsbytown.pages.dev</p>
           </div>
         </a>
 
@@ -435,6 +449,7 @@
           <a href="https://table.stevecunningham.org">Table</a> ·
           <a href="https://bargain.stevecunningham.org">Bargain</a> ·
           <a href="https://liverpool.stevecunningham.org">Liverpool</a> ·
+          <a href="https://grimsbytown.pages.dev">Grimsby</a> ·
           <a href="https://hiking.stevecunningham.org">Hiking</a> ·
           <a href="https://romanian.stevecunningham.org">Romanian</a>
         </span>
@@ -561,7 +576,8 @@
       var ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/";
       var TSDB = "https://www.thesportsdb.com/api/v1/json/123/";
       var LEAGUES = [["eng.1", "Premier League"], ["uefa.champions", "Champions League"], ["eng.league_cup", "EFL Cup"], ["eng.fa", "FA Cup"]];
-      function opp(home, away) { return /liverpool/i.test(home) ? { vs: away, ha: "H" } : { vs: home, ha: "A" }; }
+      var CLUB = /liverpool/i;
+      function opp(home, away) { return CLUB.test(home) ? { vs: away, ha: "H" } : { vs: home, ha: "A" }; }
       function fmtKick(d) {
         return new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }).format(d);
       }
@@ -570,7 +586,8 @@
         return days ? days + "d " + h + "h" : h ? h + "h " + m + "m" : m + "m";
       }
       var lfc = { next: null, last: null };
-      function renderLfc() {
+      function renderClub(lfc, el, emptyMsg, re) {
+        CLUB = re;
         var out = [];
         if (lfc.next) {
           var o = opp(lfc.next.home, lfc.next.away), live = lfc.next.date <= new Date();
@@ -579,15 +596,16 @@
         }
         if (lfc.last) {
           var p = opp(lfc.last.home, lfc.last.away);
-          var us = /liverpool/i.test(lfc.last.home) ? lfc.last.hs : lfc.last.as, them = /liverpool/i.test(lfc.last.home) ? lfc.last.as : lfc.last.hs;
+          var us = re.test(lfc.last.home) ? lfc.last.hs : lfc.last.as, them = re.test(lfc.last.home) ? lfc.last.as : lfc.last.hs;
           var res = us > them ? "W" : us < them ? "L" : "D";
           out.push('<div class="line"><span class="pill pill--' + res + '">' + res + "</span>" + us + "–" + them + " v " + esc(p.vs) +
             '<span class="sep">·</span><span style="color:var(--muted)">' + esc(lfc.last.comp || "") + "</span></div>");
         }
-        $("liveLfc").innerHTML = out.join("") || "<b>Fixtures, results and the table</b> are on the site";
+        $(el).innerHTML = out.join("") || emptyMsg;
       }
-      function espnEvents(slug, label, extra) {
-        return fetchJSON(ESPN + slug + "/teams/364/schedule" + (extra || "")).then(function (j) {
+      function renderLfc() { renderClub(lfc, "liveLfc", "<b>Fixtures, results and the table</b> are on the site", /liverpool/i); }
+      function espnEvents(slug, label, extra, teamId) {
+        return fetchJSON(ESPN + slug + "/teams/" + (teamId || 364) + "/schedule" + (extra || "")).then(function (j) {
           return (j.events || []).map(function (e) {
             var c = (e.competitions || [])[0] || {}, h = null, a = null;
             (c.competitors || []).forEach(function (t) {
@@ -624,6 +642,22 @@
       });
       renderLfc();
       setInterval(function () { if (lfc.next) renderLfc(); }, 60000);
+
+      /* ---------- Grimsby Town (ESPN team 386) ---------- */
+      var gt = { next: null, last: null };
+      var GT_LEAGUES = [["eng.4", "League Two"], ["eng.fa", "FA Cup"], ["eng.league_cup", "EFL Cup"], ["eng.trophy", "EFL Trophy"]];
+      function renderGt() { renderClub(gt, "liveGtfc", "<b>Up the Mariners</b><span class='sep'>·</span>fixtures, results and the League Two table", /grimsby/i); }
+      Promise.all(GT_LEAGUES.map(function (l) { return espnEvents(l[0], l[1], "", 386); })).then(function (lists) {
+        var done = [].concat.apply([], lists).filter(function (e) { return e.done && !isNaN(e.hs); }).sort(function (x, y) { return y.date - x.date; });
+        if (done[0]) gt.last = done[0];
+        return Promise.all(GT_LEAGUES.map(function (l) { return espnEvents(l[0], l[1], "?fixture=true", 386); }));
+      }).then(function (lists) {
+        var up = [].concat.apply([], lists || []).filter(function (e) { return !e.done && e.date > new Date(Date.now() - 3 * 3600e3); }).sort(function (x, y) { return x.date - y.date; });
+        if (up[0]) gt.next = up[0];
+        renderGt();
+      }).catch(renderGt);
+      renderGt();
+      setInterval(function () { if (gt.next) renderGt(); }, 60000);
     </script>
   </body>
 </html>
