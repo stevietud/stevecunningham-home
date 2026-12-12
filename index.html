@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Steve and Nic — rescue dogs, family food, Liverpool, the hills and life between Cheshire and Romania." />
+    <meta name="description" content="Steve and Nic — rescue dogs, family food, Liverpool, the hills and life between Cheshire, Grimsby and Romania." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0d'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23e8c874' stroke-width='2.5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-weight='900' font-size='30' fill='%23e8c874'%3ESC%3C/text%3E%3C/svg%3E" />
     <title>Steve Cunningham</title>
     <style>
@@ -56,7 +56,7 @@
 
       /* ---------- two homes ---------- */
       .homes {
-        margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+        margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
       }
       .home {
         position: relative; overflow: hidden;
@@ -67,6 +67,7 @@
         content: ""; position: absolute; inset: 0 auto 0 0; width: 4px;
       }
       .home--uk::before { background: linear-gradient(180deg, #c8102e, #fff 50%, #012169); }
+      .home--gy::before { background: repeating-linear-gradient(180deg, #f5f6f8 0 8px, #111 8px 16px); }
       .home--ro::before { background: linear-gradient(180deg, #002b7f 33%, var(--ro) 33% 66%, #ce1126 66%); }
       .home-place { margin: 0; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
       .home-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
@@ -75,7 +76,7 @@
       .home-sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); min-height: 1.4em; }
       .fx { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); text-align: right; min-height: 1.4em; }
       .fx strong { color: var(--ink); }
-      @media (max-width: 340px) {
+      @media (max-width: 560px) {
         .homes { grid-template-columns: 1fr; }
         .fx { text-align: left; }
       }
@@ -239,12 +240,12 @@
       <h1>Steve<br />Cunningham</h1>
       <p class="intro">
         Welcome in — this is <strong>Steve and Nic’s</strong> corner of the internet. Rescue dogs, big family meals,
-        Liverpool and the hills, with life split between <strong>Cheshire</strong> and <strong>Tăbărăști</strong>, near Buzău in Romania.
+        Liverpool and the hills, with our time split between <strong>Cheshire</strong>, <strong>Grimsby</strong> and <strong>Tăbărăști</strong>, near Buzău in Romania.
         Everything we run lives here.
       </p>
 
       <!-- Two homes -->
-      <section class="homes" aria-label="Time and weather in both homes">
+      <section class="homes" aria-label="Time and weather in our three homes">
         <div class="home home--uk">
           <p class="home-place">🇬🇧 Cheshire</p>
           <div class="home-row">
@@ -252,6 +253,14 @@
             <span class="home-wx" id="ukWx"></span>
           </div>
           <p class="home-sub" id="ukSub"></p>
+        </div>
+        <div class="home home--gy">
+          <p class="home-place">⚓ Grimsby</p>
+          <div class="home-row">
+            <span class="home-time" id="gyTime">--:--</span>
+            <span class="home-wx" id="gyWx"></span>
+          </div>
+          <p class="home-sub" id="gySub"></p>
         </div>
         <div class="home home--ro">
           <p class="home-place">🇷🇴 Tăbărăști, Buzău</p>
@@ -272,7 +281,7 @@
           <div>
             <h3 id="aboutH">A bit about us</h3>
             <p>We’re Steve and Nic. Most days involve the dogs, cooking for a big family, a Liverpool match on somewhere, or planning our next walk.</p>
-            <p>Home is split between Cheshire and Tăbărăști, and these sites are our way of keeping the useful stuff — recipes, bargains, walks, Romania — in one place for us, our family and friends.</p>
+            <p>Our time is split between Cheshire, Grimsby and Tăbărăști, and these sites are our way of keeping the useful stuff — recipes, bargains, walks, Romania — in one place for us, our family and friends.</p>
             <div class="tags"><span class="tag">🐾 Rescue dogs</span><span class="tag">🍲 Cooking</span><span class="tag">🔴 LFC</span><span class="tag">🥾 Hiking</span><span class="tag">💻 Tech</span></div>
           </div>
         </section>
@@ -423,6 +432,7 @@
       var PHRASES = [{"en": "Hello", "ro": "Bună ziua", "say": "BOO-nuh ZEE-wa"}, {"en": "Hi (informal)", "ro": "Salut", "say": "sa-LOOT"}, {"en": "Good morning", "ro": "Bună dimineața", "say": "BOO-nuh dee-mee-NYA-tsa"}, {"en": "Good evening", "ro": "Bună seara", "say": "BOO-nuh SYA-ra"}, {"en": "Good night", "ro": "Noapte bună", "say": "NWAP-teh BOO-nuh"}, {"en": "Goodbye", "ro": "La revedere", "say": "la reh-veh-DEH-reh"}, {"en": "Please", "ro": "Vă rog", "say": "vuh ROG"}, {"en": "Thank you", "ro": "Mulțumesc", "say": "mool-tsoo-MESK"}, {"en": "Thank you very much", "ro": "Mulțumesc frumos", "say": "mool-tsoo-MESK froo-MOS"}, {"en": "You're welcome", "ro": "Cu plăcere", "say": "koo pluh-CHEH-reh"}, {"en": "Yes", "ro": "Da", "say": "dah"}, {"en": "No", "ro": "Nu", "say": "noo"}, {"en": "Excuse me", "ro": "Scuzați-mă", "say": "skoo-ZAH-tsee-muh"}, {"en": "Sorry", "ro": "Îmi pare rău", "say": "um PA-reh ruh-oo"}, {"en": "I don't understand", "ro": "Nu înțeleg", "say": "noo un-tseh-LEG"}, {"en": "Do you speak English?", "ro": "Vorbiți engleză?", "say": "vor-BEETS en-GLEH-zuh"}, {"en": "I speak a little Romanian", "ro": "Vorbesc puțin românește", "say": "vor-BESK poo-TSEEN ro-muh-NESH-teh"}, {"en": "Can you speak more slowly, please?", "ro": "Puteți vorbi mai rar, vă rog?", "say": "poo-TETS vor-BEE my rar, vuh rog"}, {"en": "How are you?", "ro": "Ce mai faci?", "say": "cheh my FAHCH"}, {"en": "I'm fine, thanks", "ro": "Bine, mulțumesc", "say": "BEE-neh, mool-tsoo-MESK"}, {"en": "What's your name?", "ro": "Cum te cheamă?", "say": "koom teh KYA-muh"}, {"en": "My name is Steve", "ro": "Mă numesc Steve", "say": "muh noo-MESK Steve"}, {"en": "I'm English", "ro": "Sunt englez", "say": "soont en-GLEZ"}, {"en": "We live in Tăbărăști", "ro": "Locuim în Tăbărăști", "say": "lo-koo-EEM un tuh-buh-RUSHT"}, {"en": "Nice to meet you", "ro": "Încântat de cunoștință", "say": "un-kun-TAT deh koo-nosh-TEEN-tsuh"}, {"en": "Cheers!", "ro": "Noroc!", "say": "no-ROK"}, {"en": "Where is…?", "ro": "Unde este…?", "say": "OON-deh YES-teh"}, {"en": "How far is it?", "ro": "Cât de departe este?", "say": "kut deh deh-PAR-teh YES-teh"}, {"en": "Left", "ro": "Stânga", "say": "STUN-ga"}, {"en": "Right", "ro": "Dreapta", "say": "DRYAP-ta"}, {"en": "Straight on", "ro": "Înainte", "say": "un-a-EEN-teh"}, {"en": "The railway station", "ro": "Gara", "say": "GA-ra"}, {"en": "The airport", "ro": "Aeroportul", "say": "a-eh-ro-POR-tool"}, {"en": "A ticket to Buzău, please", "ro": "Un bilet până la Buzău, vă rog", "say": "oon bee-LET PUH-nuh la boo-ZUH-oo, vuh rog"}, {"en": "Where is the petrol station?", "ro": "Unde este benzinăria?", "say": "OON-deh YES-teh ben-zee-nuh-REE-a"}, {"en": "A table for two, please", "ro": "O masă pentru două persoane, vă rog", "say": "o MA-suh PEN-troo DOH-wuh per-SWA-neh, vuh rog"}, {"en": "The menu, please", "ro": "Meniul, vă rog", "say": "meh-NEE-ool, vuh rog"}, {"en": "The bill, please", "ro": "Nota, vă rog", "say": "NO-ta, vuh rog"}, {"en": "A beer, please", "ro": "O bere, vă rog", "say": "o BEH-reh, vuh rog"}, {"en": "Red wine / white wine", "ro": "Vin roșu / vin alb", "say": "veen RO-shoo / veen alb"}, {"en": "Water", "ro": "Apă", "say": "A-puh"}, {"en": "Coffee", "ro": "Cafea", "say": "ka-FYA"}, {"en": "Bread", "ro": "Pâine", "say": "PUH-ee-neh"}, {"en": "It's delicious", "ro": "Este delicios", "say": "YES-teh deh-lee-CHOS"}, {"en": "I'm vegetarian", "ro": "Sunt vegetarian", "say": "soont veh-djeh-ta-ree-AN"}, {"en": "Where is the vet?", "ro": "Unde este veterinarul?", "say": "OON-deh YES-teh veh-teh-ree-NA-rool"}, {"en": "My dog is ill", "ro": "Câinele meu este bolnav", "say": "KUY-neh-leh MEH-oo YES-teh bol-NAV"}, {"en": "Is the dog friendly?", "ro": "Câinele este prietenos?", "say": "KUY-neh-leh YES-teh pree-eh-teh-NOS"}, {"en": "Dog food", "ro": "Mâncare pentru câini", "say": "mun-KA-reh PEN-troo kuyn"}, {"en": "Vaccination", "ro": "Vaccinare", "say": "vak-chee-NA-reh"}, {"en": "Pet passport", "ro": "Pașaport pentru animale de companie", "say": "pa-sha-PORT PEN-troo a-nee-MA-leh deh kom-pa-NEE-eh"}, {"en": "One, two, three", "ro": "Unu, doi, trei", "say": "OO-noo, doy, tray"}, {"en": "Four, five, six", "ro": "Patru, cinci, șase", "say": "PA-troo, cheench, SHA-seh"}, {"en": "Seven, eight, nine, ten", "ro": "Șapte, opt, nouă, zece", "say": "SHAP-teh, opt, NO-wuh, ZEH-cheh"}, {"en": "Today", "ro": "Astăzi", "say": "AS-tuhz"}, {"en": "Tomorrow", "ro": "Mâine", "say": "MUY-neh"}, {"en": "Yesterday", "ro": "Ieri", "say": "yer"}, {"en": "What time is it?", "ro": "Cât e ceasul?", "say": "kut yeh CHA-sool"}, {"en": "The water's off", "ro": "S-a oprit apa", "say": "sa o-PREET A-pa"}, {"en": "The power's off", "ro": "S-a luat curentul", "say": "sa lwat koo-REN-tool"}, {"en": "Firewood", "ro": "Lemne de foc", "say": "LEM-neh deh fok"}, {"en": "Neighbour", "ro": "Vecin", "say": "veh-CHEEN"}, {"en": "Happy Christmas!", "ro": "Crăciun fericit!", "say": "kruh-CHOON feh-ree-CHEET"}, {"en": "Happy Easter! (Christ is risen!)", "ro": "Hristos a înviat!", "say": "hree-STOS a un-vee-AT"}];
 
       var UK = { lat: 53.163, lon: -2.213, tz: "Europe/London" };
+      var GY = { lat: 53.567, lon: -0.080, tz: "Europe/London" };
       var RO = { lat: 45.0795, lon: 26.9194, tz: "Europe/Bucharest" };
 
       function $(id) { return document.getElementById(id); }
@@ -448,7 +458,7 @@
       function fmtTime(tz) {
         return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(new Date());
       }
-      function tick() { $("ukTime").textContent = fmtTime(UK.tz); $("roTime").textContent = fmtTime(RO.tz); }
+      function tick() { $("ukTime").textContent = fmtTime(UK.tz); $("gyTime").textContent = fmtTime(GY.tz); $("roTime").textContent = fmtTime(RO.tz); }
       tick(); setInterval(tick, 15000);
 
       var WX = [
@@ -468,6 +478,7 @@
         }).catch(function () { $(subEl).textContent = ""; });
       }
       loadWeather(UK, "ukWx", "ukSub");
+      loadWeather(GY, "gyWx", "gySub");
       loadWeather(RO, "roWx", "roSub", function (c, w) {
         $("liveRo").innerHTML = "<b>Tăbărăști now</b><span class='sep'>·</span>" + esc(w[1] + " " + Math.round(c.temperature_2m) + "°C, " + w[2].toLowerCase());
       });
